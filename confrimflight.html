@@ -1,0 +1,70 @@
+{% load static %}
+<html>
+    <head>
+        <title>confrimflight</title>
+        <style>
+            body
+            {
+                
+                background-color: rgb(113, 179, 255);
+                background-image: url("{% static 'img22.jpg' %}");
+                background-position: center;
+                background-blend-mode:overlay;
+                padding:93px;
+            }
+            .container
+            {
+               background-color:rgb(206, 229, 255);
+               height: max-content;
+               width: 800px;
+               border: solid 1px;
+               box-shadow: rgba(0, 0,0,0.5);
+
+            }
+            #id2
+            {
+                color:  rgb(0, 46, 146);
+                font-size: xx-large;
+                font-family: 'Times New Roman', Times, serif;
+
+            }
+            label
+            {
+                font-size: larger;
+
+            }
+            .btn:hover
+            {
+                  background-color: #509fff;
+
+            }
+
+        </style>
+    </head>
+    <body>
+        <center>
+        <div class="container">
+            <h1 id="id2">Personal Details</h1>
+            <form action="travel.html">
+                {% csrf_token %}
+                <label>Name:</label><br>
+                <input type="text" id="id1" name="Name"><br><br>
+                <label>Gender:</label><br>
+                Male
+                <input type="radio" name="Gender" value="Male">
+                Female
+                <input type="radio" name="Gender" value="Female"><br><br>
+                <label>Date Of Birth:</label><br>
+                <input type="date" name="Date Of Birth"><br><br>
+                <label>Nationality:</label><br>
+                <input type="text" id="id1" name="Nationality"><br><br>
+                <label>Email:</label><br>
+                <input type="email" id="id1" name="email"><br><br>
+                <label>Phone Number:</label><br>
+                <input type="number" id="id1" name="phone_no"><br><br>
+                <button type="submit" class="btn">SUBMIT</button>
+            </form>
+        </div>
+        </center>
+    </body>
+</html>

@@ -1,0 +1,78 @@
+{% load static %}
+<html>
+    <head>
+        <title>hello</title>
+        <style>
+            body
+            {
+                background-color: rgb(113, 179, 255);
+                background-image: url("{% static 'img22.jpg' %}");
+                background-position: center;
+                background-blend-mode:overlay;
+                padding: 6;
+            }
+            .container1
+            {
+                background-color: rgba(254, 254, 254, 0.74);
+                width: 300px;
+                height: fit-content;
+                border: solid 1px;
+                box-shadow:black;
+                padding: 100px;
+                color:rgb(11, 10, 10);
+            }
+            .content
+            {
+                padding: auto;
+
+            }
+            #id2
+            {
+                font-size: medium;
+                font-weight: 100;
+                color:rgb(0, 0, 0);
+            }
+            button:hover
+            {
+                background-color: #509fff;
+
+            }
+
+        </style>
+    </head>
+    <body>
+        <center>
+        <div class="container1">
+            <center>
+                <h1 style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;font-size:xx-large;color: rgb(0, 46, 146);">REGISTER</h1><br>
+            </center>
+                <form class="content" method="POST">
+                    {% csrf_token %}
+                    <label id="id2">FirstName: </label><br>    
+                    <input type="text" name="FirstName"><br><br>
+                    <label id="id2">LastName: </label><br>   
+                    <input type="text" name="LastName"><br><br>
+                    <label id="id2">PhoneNumber: </label><br>   
+                    <input type="number" name="PhoneNumber"><br><br>
+                    <label id="id2">DateOfBirth: </label><br>   
+                    <input type="date" name="DateOfBirth"><br><br>
+                    <label id="id2">Email: </label><br>   
+                    <input type="email" name="Email"><br><br>
+                    <label id="id2">Password: </label><br>   
+                    <input type="password" name="Password"><br><br>
+                    <label id="id2">ConfrimPassword: </label><br>   
+                    <input type="password" name="ConfrimPassword"><br><br>
+                    <button type="submit" style="width:170px;height:50px;">REGISTER</button><br><br>
+                    <a href="{%url 'loging'%}">If existing user click here</a><br>
+                </form>
+                {% if messages %}
+                   {% for message in messages %}
+                         <p style="color:rgb(255, 95, 95);font-size: x-large;font-style: oblique;">{{ message }}</p>
+                   {% endfor %}
+                {% endif %}
+            </div>
+            </center>
+        </body>
+</html>
+
+

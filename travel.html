@@ -1,0 +1,60 @@
+{% load static %}
+<html>
+<head>
+    <title>Travel Details</title>
+    <style>
+        body {
+            background-color: rgb(113, 179, 255);
+            background-image: url("{% static 'img22.jpg' %}");
+            background-position: center;
+            background-blend-mode: overlay;
+            padding: 93px;
+        }
+        .container {
+            background-color: rgb(206, 229, 255);
+            height: max-content;
+            width: 800px;
+            border: solid 1px;
+            box-shadow: rgba(0, 0, 0, 0.5);
+        }
+        #id2 {
+            color: rgb(0, 46, 146);
+            font-size: xx-large;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .btn:hover {
+            background-color: #509fff;
+        }
+    </style>
+</head>
+
+<body>
+<center>
+<div class="container">
+    <h1 id="id2">Travel Details</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Trip-Type:</label><br>
+        One-Way <input type="radio" name="trip_choice" value="One-Way">
+        Round-Trip <input type="radio" name="trip_choice" value="Round-Trip"><br><br>
+        Multi-City <input type="radio" name="trip_choice" value="Multi-City"><br><br>
+
+        <label>Departure City:</label><br>
+        <input type="text" name="depature"><br><br>
+
+        <label>Destination City:</label><br>
+        <input type="text" name="destination"><br><br>
+
+        <label>Preferred Flight Time:</label><br>
+        Morning <input type="radio" name="time" value="Morning">
+        Afternoon <input type="radio" name="time" value="Afternoon">
+        Evening <input type="radio" name="time" value="Evening"><br><br>
+
+        <button type="submit" class="btn">SUBMIT</button>
+    </form>
+</div>
+</center>
+</body>
+</html>

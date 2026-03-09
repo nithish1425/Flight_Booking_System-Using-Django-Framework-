@@ -1,0 +1,188 @@
+ 
+ {% load static %}
+ <html>
+    <head>
+        <title>FlyNow</title>
+        <style>
+            body
+            {
+                background-color: rgb(113, 179, 255);
+                background-image: url("{% static 'img22.jpg' %}");
+                background-position: center;
+                background-blend-mode:overlay;
+                overflow: visible;
+                float:scroll;
+            }
+
+
+            
+            ul
+            {
+              overflow: hidden;
+              background-color: rgba(53, 52, 51, 0.726);
+              white-space:var(12px);
+              padding-left: 50px;
+              padding-right: 50px;
+              padding-bottom: 20px;
+              padding-top: 10px;
+                
+            }
+            li
+            {
+                float:left;
+
+            }
+            .id1
+            {
+               font-family:fantasy;
+               font-weight: 200; 
+               font-size: medium;
+               color: black;
+               padding: 16px;
+
+            }
+            #id4
+            {
+               float:right;
+            }
+            .id6
+            {
+               font-family:fantasy;
+               font-weight: 200; 
+               font-size: medium;
+               color: black;
+               padding: 16px;
+
+            }
+            .content1
+            {
+                display: none;
+                position: absolute;
+                background-color: rgb(189, 202, 214);
+                min-width:500px;
+                box-shadow:rgb(120, 124, 128);
+                z-index: 1;
+            }
+            .content1 a
+            {
+                color: black;
+                text-align: left;
+                padding:12px 16px;
+                display: block;
+            }
+            .head-contain
+            {
+                font-family:fantasy;
+                font-weight:300;
+                font-size: xx-large;
+            }
+            .content
+            {
+                font-family: fantasy;
+                font-weight: 100;
+            }
+            .dropdown:hover .content1
+            {
+                display: block;
+            }
+            li a:hover{
+                background-color: #9494ff;
+            }
+            .profile
+            {
+                background-color: aliceblue;
+
+            }
+            .welcome
+            {
+                font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+                font-size: 80px;
+                color: rgb(0, 0, 103);
+
+            }
+            .intro
+            {
+                font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+                font-size:20px;
+                color: rgb(0, 0, 103);
+                padding-bottom: 20px;
+            }
+        </style>
+    </head>
+    <body>
+        {% csrf_token %}
+        <ul type="none">
+            <li class="dropdown">
+                <a href="#" class="id1">BOOK</a>
+                <div class="content1">
+                    <a href="#" class="head-contain">BOOK FLIGHTS</a>
+                    <a href="{% url 'flight' %}" class="content">Flights Schedules ></a>
+                    <a href="#" class="content">Features Fares ></a>
+                    <a href="#" class="content">Special Offers ></a>
+                </div>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="id1">MANAGE</a>
+                <div class="content1">
+                    <a href="#" class="head-contain">MANAGE YOUR BOOKING</a>
+                    <a href="#" class="content">Retrieve Your Booking ></a>
+                    <a href="#" class="content">Cancel Your Seat ></a>
+                    <a href="#" class="content">Change Your Booking</a>
+                    <a href="#" class="content">Upgrade Your Flights</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="id1">EXPERIENCE</a>
+                <div class="content1">
+                    <a href="#" class="head-contain">WHATS'S ON YOUR FLIGHTS</a>
+                    <a href="#" class="content">Cabin Features ></a>
+                    <a href="#" class="content">Inflight Entertainment ></a>
+                    <a href="#" class="content">Dining ></a>
+                    <a href="#" class="content">Our Fleet</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="id1">WHERE WE FLY</a>
+                <div class="content1">
+                    <a href="#" class="head-contain">WHERE WE FLY</a>
+                    <a href="#" class="content">Cabin Features ></a>
+                    <a href="#" class="content">Inflight Entertainment ></a>
+                    <a href="#" class="content">Dining ></a>
+                    <a href="#" class="content">Our Fleet</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="id1">LOYALITY</a>
+                <div class="content1">
+                    <a href="#" class="head-contain">ABOUT FLYNOW SKYWARDS</a>
+                    <a href="#" class="content">Membership tiers ></a>
+                    <a href="#" class="content">My Family ></a>
+                    <a href="#" class="content">Earn Miles ></a>
+                    <a href="#" class="content">Spend Miles ></a>
+                </div>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="id1">HELP</a>
+                <div class="content1">
+                    <a href="#" class="head-contain">HELP AND CONTACTS</a>
+                    <a href="#" class="content">Changing or Cancelling ></a>
+                    <a href="#" class="content">Feedback and Complaints ></a>
+                    <a href="#" class="content">Delayed or Damage Baggage Support ></a>
+                    <a href="#" class="content">Special Assistance</a>
+                </div>
+            </li>
+            <li id="id4" >
+                <a href="#" class="id6">{{username}}</a>
+            </li>
+        </ul><br><br>
+        <div class="container">
+ </div>
+
+<center>
+    <h5 class="welcome">Welcome To FLY NOW {{username}}</h5>
+</center>
+<center>
+    <h6 class="intro">At FlyNow Airlines, we believe every journey should be smooth, simple, and stress-free. Our platform is designed to help you find the best flights quickly while offering a seamless booking experience from start to finish. Whether you're planning a family vacation, a business trip, or an international adventure, we make sure you reach your destination with ease.</h6>
+</center>
+    </body>
+</html>

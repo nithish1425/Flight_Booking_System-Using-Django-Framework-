@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FlyNow</title>
+<style>
+    body
+    {
+        background-color: rgb(113, 179, 255);
+        background-image: url("{% static 'img22.jpg' %}");
+        background-position: center;
+        background-blend-mode:overlay;
+        padding: 74px;
+    }
+    #id1
+    {
+        background-color: antiquewhite;
+        font-size: medium;
+        color: black;
+    }
+    #id1:hover
+    {
+        background-color: #509fff;
+
+    }
+    .container
+    {
+        background-color: rgba(254, 254, 254, 0.74);
+        width: 300px;
+        height: 250px;
+        border: solid 1px;
+        box-shadow:black;
+        padding: 80px;
+        padding-top: 50px;
+        padding-bottom: 180px;
+        color: rgb(11, 10, 10);
+    }
+    .content
+    { 
+        padding: 30px;
+    }
+</style>
+</head>
+<body>
+    <center>
+    <div class="container">
+        <center>
+        <h2 style="font-size:x-large;font-family: 'Times New Roman', Times, serif;color:rgb(0, 46, 146);font-size: xx-large;font-weight: 500;">FLY NOW</h2><br>
+        <h4 style="font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;font-size:x-large;font-weight:100;">Welcome To Our AirLines</h4>
+        </center>
+        <form class="content" method="POST">
+            {% csrf_token %}
+            <center>
+            <label style="font-size: medium;font-weight: 100;color:rgb(0, 0, 0);">Email:</label><br>
+            <input type="email" name="email"><br><br>
+            <label style="font-size: medium;font-weight: 100;color:rgb(0, 0, 0);">Password:</label><br>
+            <input type="text" name="password"><br><br>
+            <button type="submit" id="id1">Login</button><br><br>
+            <a href="{% url 'register'%}" style="color: rgb(43, 43, 43);">REGISTER</a>
+            </center> 
+        </form>
+    </div>
+    </center>
+</body>
+</html>

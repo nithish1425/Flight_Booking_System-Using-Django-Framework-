@@ -1,0 +1,101 @@
+{% load static %}
+<html>
+    <head>
+    <title>flightschedule</title>
+    <style>
+        body
+            {
+                background-color: rgb(113, 179, 255);
+                background-image: url("{% static 'img22.jpg' %}");
+                background-position: center;
+                background-blend-mode:overlay;
+                padding: 200px;
+                padding-left: 40px;
+                padding-right: 50px;
+            }
+        .container
+        {
+            height:max-content;
+            width:max-content;
+            background-color:rgb(206, 229, 255);
+            padding: 30px 40px;
+            box-shadow:0px 4px 12px rgba(0,0,0,0.5);
+            padding-bottom: 85px;
+            padding-top: 100px;
+            white-space:var(10px);
+        }
+        label
+        {
+            font-size:large;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+        h1
+        {
+            font-size: xx-large;
+            font-family:'Times New Roman', Times, serif;
+            position:left;
+            color: rgb(0, 0, 0);
+        }
+        button
+        {
+            height: max-content;
+            width: max-content;
+            border-radius: 10px;
+        }
+        button:hover
+        {
+            background-color: #509fff;
+        }
+
+    </style>
+    </head>
+    <body>
+        <center><h1>FlightSchedule</h1></center>
+        <center>
+        <div class="container"> 
+            <form action="{% url 'confrim_flight' %}" method="POST">  
+            {% csrf_token %}                                                   
+            <label>Select Departure Airport:</label>
+                <select name="Departure">
+                    <option>Please Select</option>
+                    <option>Addis Ababa,Ethiopia</option>
+                    <option>Bangkong,Thailand</option>
+                    <option>Bengaluru,India</option>
+                    <option>Cairo,Egypt</option>
+                    <option>Colombo,Sri Lanka</option>
+                    <option>Mascow,Russia</option>
+                    <option>Dubai,United Arab Emirates</option>
+                    <option>Rio De Janeiro,Brazil</option>
+                    <option>Sao paulo,Brazil</option>
+                    <option>Washingtong.DC,United States</option>
+                    <option>Paris,France</option>             <option>Ahmedabad,India</option>
+                    <option>Amman,Jordan</option>
+                    <option>Birmingham,UK</option>
+                </select>
+            <label>Select Arrival Airport:</label>
+                <select name="Arrival">
+                    <option>Please Select</option>
+                    <option>Addis Ababa,Ethiopia</option>
+                    <option>Bangkong,Thailand</option>
+                    <option>Bengaluru,India</option>
+                    <option>Cairo,Egypt</option>
+                    <option>Colombo,Sri Lanka</option>
+                    <option>Mascow,Russia</option>
+                    <option>Dubai,United Arab Emirates</option>
+                    <option>Rio De Janeiro,Brazil</option>
+                    <option>Sao paulo,Brazil</option>
+                    <option>Washingtong.DC,United States</option>
+                    <option>Paris,France</option>             <option>Ahmedabad,India</option>
+                    <option>Amman,Jordan</option>
+                    <option>Birmingham,UK</option>
+                </select>
+            <label>Departing:</label>
+            <input type="date" name="depart-time">
+            <label>Returning</label>
+            <input type="date" name="return-time"><br><br><br>
+            <button type="submit">Confrim Flight</button>
+            </form>
+        </div>
+        </center>
+    </body>
+</html>
